@@ -1,4 +1,4 @@
-import { activeItems, clean, COMPANY, displayDate, RECORD_TITLE } from "./model.mjs";
+import { activeItems, clean, DEFAULT_COMPANY, displayDate } from "./model.mjs";
 
 const LEFT = 12;
 const WIDTH = 186;
@@ -21,7 +21,9 @@ export function pdfName(record) {
 
 export function buildPdf(record, PDF = globalThis.jspdf.jsPDF) {
   const doc = new PDF({ orientation: "portrait", unit: "mm", format: "a4" });
-  doc.setProperties({ title: RECORD_TITLE, author: COMPANY, subject: "Site induction" });
+  const company = clean(record.companyName) || DEFAULT_COMPANY;
+  const title = `${company} Chemical Operations Induction Record`;
+  doc.setProperties({ title, author: company, subject: "Site induction" });
   const completed = new Date(record.completedAt).toLocaleString("en-AU", { dateStyle: "short", timeStyle: "short" });
   let y = 0;
   let pageCount = 0;
@@ -64,20 +66,27 @@ export function buildPdf(record, PDF = globalThis.jspdf.jsPDF) {
   function page(continuation = false) {
     if (pageCount++) doc.addPage();
     textStyle(14, true, GREEN);
-    doc.text(RECORD_TITLE, LEFT, 15);
-    y = 20;
+    const titleLines = doc.splitTextToSize(title, WIDTH);
+    titleLines.forEach((line, index) => drawText(line, LEFT, 15 + index * 5.5, WIDTH, true, GREEN));
+    y = 20 + (titleLines.length - 1) * 5.5;
     if (continuation) {
       textStyle(8.5, true, GREEN);
       const name = clean(inductee.name);
       const lines = doc.splitTextToSize(`${name} · continued`, WIDTH);
-      drawText(lines[0], LEFT, 20, WIDTH, true, GREEN);
-      y = 23.5;
+      drawText(lines[0], LEFT, y, WIDTH, true, GREEN);
+      y += 3.5;
     }
     doc.setDrawColor(GREEN);
     doc.setLineWidth(0.25);
     doc.line(LEFT, 283.8, LEFT + WIDTH, 283.8);
     textStyle(7.6, false, GREEN);
-    doc.text(`${COMPANY}  ·  Induction ${record.id}  ·  Completed ${completed}`, LEFT, 288);
+    const footer = `${company}  ·  Induction ${record.id}  ·  Completed ${completed}`;
+    let footerLines = doc.splitTextToSize(footer, WIDTH);
+    if (footerLines.length > 2) {
+      textStyle(7.6 * WIDTH / doc.getTextWidth(footer), false, GREEN);
+      footerLines = [footer];
+    }
+    footerLines.forEach((line, index) => drawText(line, LEFT, 288 + index * 3.7, WIDTH, false, GREEN));
   }
 
   function rectangle(x, width, height, fill) {

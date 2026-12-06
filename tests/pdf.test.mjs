@@ -41,3 +41,15 @@ test("a long row flows to another page without dropping its final words", () => 
   assert.ok(pdf.getNumberOfPages() > 1);
   assert.match(pdf.output(), /Last safety sentence/);
 });
+
+test("a completed record uses its saved company in the PDF title and footer", () => {
+  const draft = record();
+  draft.companyName = "Orchard Air Services";
+  const custom = buildPdf(draft, jsPDF).output();
+  assert.match(custom, /Orchard Air Services Chemical Operations Induction Record/);
+  assert.match(custom, /Orchard Air Services.*Induction .*Completed/);
+  assert.doesNotMatch(custom, /Future Drone tech/);
+
+  const legacy = buildPdf(record(), jsPDF).output();
+  assert.match(legacy, /Future Drone tech Chemical Operations Induction Record/);
+});

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Spray Induction",
   "short_name": "Induction",
-  "description": "Future Drone tech chemical operations and site induction records.",
+  "description": "Chemical operations and site induction records.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

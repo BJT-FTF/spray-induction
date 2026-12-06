@@ -1,5 +1,4 @@
-export const COMPANY = "Future Drone tech";
-export const RECORD_TITLE = `${COMPANY} Chemical Operations Induction Record`;
+export const DEFAULT_COMPANY = "Future Drone tech";
 
 export const ROLES = {
   pic: "PIC",

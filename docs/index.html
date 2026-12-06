@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#1d3a2a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="Future Drone tech site induction and signed PDF records.">
-  <title>Spray Induction · Future Drone tech</title>
+  <meta name="description" content="Offline site induction and signed PDF records.">
+  <title>Spray Induction</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/apple-touch.png">
   <link rel="icon" href="./icons/icon-192.png">
@@ -20,8 +20,13 @@
     <div class="header-inner">
       <button class="brand" data-action="home" type="button" aria-label="Spray Induction home">
         <img src="./icons/icon-192.png" width="42" height="42" alt="">
-        <span><strong>Spray Induction</strong><small>Future Drone tech</small></span>
       </button>
+      <div class="header-identity">
+        <strong>Spray Induction</strong>
+        <button class="company-name" data-action="company" type="button" aria-label="Edit company name">
+          <span id="company-name"></span><span aria-hidden="true">✎</span>
+        </button>
+      </div>
       <p id="connection" class="connection" aria-live="polite"></p>
     </div>
   </header>

@@ -1,5 +1,5 @@
 import {
-  activeItems, clean, createDraft, displayDate, emptyProduct, INDUCTION_ITEMS, nameKey,
+  activeItems, clean, createDraft, DEFAULT_COMPANY, displayDate, emptyProduct, INDUCTION_ITEMS, nameKey,
   newParticipant, participants, readDirectoryTransfer, validate,
 } from "./model.mjs";
 import {
@@ -13,6 +13,8 @@ const app = document.querySelector("#app");
 const dialog = document.querySelector("#dialog");
 const notice = document.querySelector("#notice");
 const connection = document.querySelector("#connection");
+const companyLabel = document.querySelector("#company-name");
+const companyKey = "ftf-spray-induction-company-name";
 
 let data;
 let screen = "loading";
@@ -24,7 +26,24 @@ let pendingSave = Promise.resolve();
 let draftConflict = false;
 let saveStatus = "Saved on this device";
 let noticeTimer;
+let companyName;
 const pads = new Map();
+
+function updateCompanyName(name) {
+  companyName = clean(name) || DEFAULT_COMPANY;
+  companyLabel.textContent = companyName;
+  companyLabel.parentElement.setAttribute("aria-label", `Edit company name: ${companyName}`);
+  document.title = `Spray Induction · ${companyName}`;
+}
+
+try {
+  updateCompanyName(localStorage.getItem(companyKey));
+} catch {
+  updateCompanyName();
+}
+window.addEventListener("storage", (event) => {
+  if (event.key === companyKey || event.key === null) updateCompanyName(event.newValue);
+});
 
 function notify(message) {
   clearTimeout(noticeTimer);
@@ -291,6 +310,40 @@ function confirmAction(title, body, label, action) {
   dialog.showModal();
 }
 
+function editCompany() {
+  dialog.innerHTML = `<h2 id="dialog-title">Edit company name</h2>
+    <form>
+      <label class="field" for="company-input"><span>Company name</span>
+        <input id="company-input" type="text" autocomplete="organization" required autofocus>
+      </label>
+      <p role="alert"></p>
+      <div class="actions"><button type="button" class="button" id="cancel-company">Cancel</button>
+      <button type="submit" class="button primary">Save company name</button></div>
+    </form>`;
+  const field = dialog.querySelector("#company-input");
+  field.value = companyName;
+  dialog.querySelector("#cancel-company").addEventListener("click", () => dialog.close());
+  dialog.querySelector("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = clean(field.value);
+    const error = dialog.querySelector('[role="alert"]');
+    if (!name) {
+      error.textContent = "Enter a company name.";
+      field.focus();
+      return;
+    }
+    try {
+      localStorage.setItem(companyKey, name);
+    } catch {
+      error.textContent = "The company name couldn’t be saved on this device.";
+      return;
+    }
+    updateCompanyName(name);
+    dialog.close();
+  });
+  dialog.showModal();
+}
+
 function shareRecord(record) {
   try {
     sharePdf(pdfFile(record)).catch(() => notify("The PDF couldn’t be shared. Try again from the completed record."));
@@ -318,6 +371,7 @@ function commitRecord() {
   if (busy) return;
   const record = structuredClone(data.draft);
   record.completedAt = new Date().toISOString();
+  record.companyName = companyName;
   let file;
   try {
     file = pdfFile(record);
@@ -460,6 +514,7 @@ function changeTicks(person) {
 }
 
 const actions = {
+  company: editCompany,
   home() {
     if (screen === "form" && saveTimer) saveNow();
     openScreen("home");

@@ -6,7 +6,7 @@ Offline site inductions for Future Drone tech. The app replaces the paper Chemic
 
 1. Open the app in Safari on your iPhone or iPad while online.
 2. Tap **Share**, then **Add to Home Screen**. Open **Spray Induction** from its icon while online and wait for **Offline ready**.
-3. Tap **Start new induction**. Fill in the job, brief everyone, record the ticks, and collect the signatures.
+3. Tap the company name in the header to change it for this device and future PDFs. Tap **Start new induction** to fill in the job, brief everyone, record the ticks, and collect signatures.
 4. Tap **Finish & share PDF** and save or send the PDF to your usual records destination. You can reopen it from **Completed inductions** later on the same device.
 5. For another group at the same site, use **Next induction, same job**. Check the prefilled details before starting the new briefing.
 
