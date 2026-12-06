@@ -1,6 +1,6 @@
 # Spray Induction
 
-Offline site inductions for Future Drone tech. The app replaces the paper Chemical Operations Induction Record with a tap-through checklist, handwritten signatures, and a shareable A4 PDF.
+Offline site inductions for Fly the Farm. The app replaces the paper Chemical Operations Induction Record with a tap-through checklist, handwritten signatures, and a shareable A4 PDF.
 
 ## For operators
 

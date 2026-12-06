@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "ftf-spray-induction-";
-const CACHE = `${CACHE_PREFIX}v3`;
+const CACHE = `${CACHE_PREFIX}v4`;
 const scope = self.registration.scope;
 const files = [
   "./", "./index.html", "./styles.css", "./manifest.webmanifest",

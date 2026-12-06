@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { createDraft } from "../docs/model.mjs";
+import { createDraft, DEFAULT_COMPANY } from "../docs/model.mjs";
 import { buildPdf, pdfName } from "../docs/pdf.mjs";
 
 const require = createRequire(import.meta.url);
@@ -49,6 +49,9 @@ test("a completed record uses its saved company in the PDF title and footer", ()
   assert.match(custom, /Orchard Air Services Chemical Operations Induction Record/);
   assert.match(custom, /Orchard Air Services.*Induction .*Completed/);
   assert.doesNotMatch(custom, /Future Drone tech/);
+
+  draft.companyName = DEFAULT_COMPANY;
+  assert.ok(buildPdf(draft, jsPDF).output().includes("Fly the Farm Chemical Operations Induction Record"));
 
   const legacy = buildPdf(record(), jsPDF).output();
   assert.match(legacy, /Future Drone tech Chemical Operations Induction Record/);

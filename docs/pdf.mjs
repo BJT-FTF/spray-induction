@@ -1,4 +1,4 @@
-import { activeItems, clean, DEFAULT_COMPANY, displayDate } from "./model.mjs";
+import { activeItems, clean, displayDate } from "./model.mjs";
 
 const LEFT = 12;
 const WIDTH = 186;
@@ -21,7 +21,8 @@ export function pdfName(record) {
 
 export function buildPdf(record, PDF = globalThis.jspdf.jsPDF) {
   const doc = new PDF({ orientation: "portrait", unit: "mm", format: "a4" });
-  const company = clean(record.companyName) || DEFAULT_COMPANY;
+  // Older records predate editable company names and used the original branding.
+  const company = clean(record.companyName) || "Future Drone tech";
   const title = `${company} Chemical Operations Induction Record`;
   doc.setProperties({ title, author: company, subject: "Site induction" });
   const completed = new Date(record.completedAt).toLocaleString("en-AU", { dateStyle: "short", timeStyle: "short" });
